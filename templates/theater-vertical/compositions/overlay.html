@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .brand-mark {
+      position: absolute;
+      left: 56px;
+      top: 84px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: rgba(234, 224, 208, 0.44);
+    }
+    .brand-sq { width: 10px; height: 10px; background: #df5e43; border-radius: 1px; }
+  </style>
+
+  <div id="root" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position: absolute; inset: 0">
+      <defs>
+        <linearGradient id="v-beam" x1="0%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#f2d6a7" stop-opacity="0.24" />
+          <stop offset="50%" stop-color="#c8a874" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#17120d" stop-opacity="0" />
+        </linearGradient>
+        <filter id="v-soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="36" />
+        </filter>
+      </defs>
+      <polygon id="ov-beam" points="-60,-60 540,-60 980,1920 180,1920" fill="url(#v-beam)" filter="url(#v-soft)" />
+      <g id="ov-motes" fill="#f3dfb8">
+        <circle cx="180" cy="280" r="2.4" opacity="0.32" />
+        <circle cx="420" cy="520" r="1.8" opacity="0.25" />
+        <circle cx="760" cy="390" r="2.2" opacity="0.22" />
+        <circle cx="290" cy="960" r="2.0" opacity="0.26" />
+        <circle cx="640" cy="1180" r="1.7" opacity="0.22" />
+      </g>
+    </svg>
+    <div class="brand-mark"><div class="brand-sq"></div><span>VIBE STUDIO · 9:16</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ov-motes", { x: -16, y: -20 }, { x: 24, y: 32, duration: 15.9, ease: "none" }, 0);
+    window.__timelines["overlay"] = tl;
+  </script>
+</template>

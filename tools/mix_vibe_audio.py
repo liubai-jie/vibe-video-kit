@@ -26,6 +26,7 @@ import wave
 from pathlib import Path
 
 DEFAULT_BGM = Path(__file__).resolve().parent / "assets" / "vibe-bgm.m4a"
+CUSTOM_SFX_DIR = Path(__file__).resolve().parent / "assets" / "sfx"
 SAMPLE_RATE = 48000
 
 
@@ -43,7 +44,15 @@ def probe_duration(path: Path) -> float:
 
 
 def synth_sfx_wav(kind: str, out_wav: Path) -> None:
-    """纯 Python 合成 7 种科普与剧场拟物音效（16-bit 48kHz 立体声）。"""
+    """优先使用 tools/assets/sfx/<kind>.wav 真实采样；若无采样则回退至纯 Python 拟物合成音效。"""
+    custom_file = CUSTOM_SFX_DIR / f"{kind}.wav"
+    if custom_file.is_file():
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(custom_file), "-ar", str(SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)],
+            check=True,
+        )
+        return
+
     sr = SAMPLE_RATE
     samples: list[float] = []
     state = 2463534242

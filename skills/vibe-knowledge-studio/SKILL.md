@@ -24,34 +24,35 @@ description: 融合版「Vibe 知识大赏」精品科普短片工作室 v1.1。
 
 ---
 
-## 二、两套王牌视觉母版（默认 16:9 1920×1080）
+## 二、三套王牌视觉母版（横竖屏全覆盖，100% 离线零 CDN 依赖）
 
-1. **暖棕剧场电影风（`--style theater`，默认首选，对标沃壤 R-W 49.7 万赞美学）**
+1. **16:9 暖棕剧场电影风（`--style theater`，默认首选，对标沃壤 R-W 49.7 万赞美学）**
    - **光影与底色**：深焦糖褐底色（`#17120D`–`#292016`）+ 左上角高斯羽化**斜射丁达尔暖光束** + 慢漂浮尘。
-   - **材质与角色**：**极简白线小人**（深色填充 + 米白描边）+ **贴胶带暖米白纸质道具卡**（`#F2EAD9` 试卷/手绘/透视线稿 + 红笔圈叉，暗底衬亮纸锁死焦点）；可直接从 `components/theater_snippets.html` 复用组件。
-   - **空间隐喻与去 UI 化**：用镜头拉远或 3D 线框螺旋台阶做空间升维；**零顶栏、零进度条、零多余频谱柱**，底部仅放无边框奶白粗宋体字幕（关键词香槟金 `#C8A874` / 珊瑚红 `#E06348` 点色）与右下角极小署名。
-2. **黑金黑胶风（`--style blackgold`，对标 freedomkey 42.8 万赞美学）**
+   - **材质与角色**：**极简白线小人**（支持 `face-smug / face-calm / face-stun / face-shock` 完整 4 态表情）+ **贴胶带暖米白纸质道具卡**（`#F2EAD9`）；可直接从 `components/theater_snippets.html` 复用组件。
+   - **空间隐喻与去 UI 化**：镜头拉远或 3D 线框螺旋台阶升维；**零顶栏、零进度条、零多余频谱柱**，底部仅放无边框奶白粗宋体字幕。
+2. **9:16 竖屏暖棕剧场电影风（`--style theater-9x16`，1080×1920 抖音/视频号专版）**
+   - 上屏纸卡/3D 螺旋，中屏白线小人，字幕锁定在 `y ≈ 0.74H`（1430px），严格避开竖屏底部账号文案区与右侧互动按钮列。
+3. **16:9 黑金黑胶风（`--style blackgold`，对标 freedomkey 42.8 万赞美学）**
    - 暗黑暖金嵌套 2.5D 透视框 + 居中粗宋体 + 发光环形表盘 + 112.9 BPM 节拍卡点。
 
 ---
 
-## 三、v1.1 标准自动化工具链（Windows 与 Linux 云端通用）
+## 三、v1.2 标准自动化工具链（Windows 与 Linux 云端通用）
 
-> 工具路径：Windows 下位于 `D:\AI-Video\vibe-video-kit\tools\`（或 `D:\AI-Video\tools\`）；Linux 云端 `setup_cloud.sh` 执行后位于 `~/ai-video/tools/`。
+> 工具路径：Windows 下位于 `D:\AI-Video\vibe-video-kit\tools\`（或 `D:\AI-Video\tools\`）；Linux 云端 `setup_cloud.sh` 执行后位于 `~/ai-video/tools/`。所有模板均引用本地 `assets/js/gsap.min.js`，断网沙箱亦可直接渲染。
 
-1. **一键初始化新项目（严禁改动历史项目）**：
+1. **一键初始化新项目（全量等比缩放顶层与所有子场景时间轴）**：
    ```bash
-   python <TOOLS>/new_project.py --name <slug> --style theater --duration <秒数>
+   python <TOOLS>/new_project.py --name <slug> --style <theater|theater-9x16|blackgold> --duration <秒数>
    ```
-   自动创建独立目录 `vibe-<slug>/`、`facts.md`、112.9 BPM 卡点音轨以及跨平台 `.woff2` 初始字体。
-2. **音频合成（纯音乐卡点 或 MiniMax 克隆人声闪避混音 + 7 种拟物音效）**：
-   - 纯音乐卡点 + 拟物音效（`paper` 翻纸 / `pen` 红笔划叉 / `tick` 滴答 / `pop` / `whoosh` / `slam` / `chime`，全片 ≤ 8 个）：
+2. **先声后画配音与音频合成**：
+   - **内置 MiniMax 克隆配音引擎**：读取分段台词 JSON，自动调用 MiniMax 生成广播级人声、`timeline.json` 并可一键混入闪避 BGM（无密钥环境支持 `--dry-run` 离线估算时长）：
+     ```bash
+     python <TOOLS>/tts_minimax.py --script segments.json --out-dir <项目目录> --mix-bgm
+     ```
+   - **纯音乐卡点 + 拟物音效**（优先加载 `tools/assets/sfx/<kind>.wav` 真实采样，无采样时自动回退至 7 种纯代码合成音效 `paper / pen / tick / pop / whoosh / slam / chime`）：
      ```bash
      python <TOOLS>/mix_vibe_audio.py --bgm-only --duration <秒数> --out audio/bgm_master.wav --sfx audio/sfx.json
-     ```
-   - 有人声自动闪避混音（读取 `minimax_defaults.json` 生成配音后）：
-     ```bash
-     python <TOOLS>/mix_vibe_audio.py --voice audio/narration_raw.wav --out audio/mixed.wav --sfx audio/sfx.json
      ```
 3. **跨平台轻量字体重打包（每次修改 HTML 文案后必跑，耗时 <1 秒）**：
    ```bash

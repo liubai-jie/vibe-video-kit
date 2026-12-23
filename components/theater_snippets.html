@@ -46,19 +46,33 @@
       <path d="M 148 180 L 160 198 L 172 180" fill="none" stroke="#c8a874" stroke-width="2.4" stroke-linejoin="round" />
       <g class="vibe-head">
         <circle cx="160" cy="114" r="48" fill="#1b1510" stroke="#eae0d0" stroke-width="3.5" />
-        <!-- 表情 A: smug 自信微笑 -->
+        <!-- 表情 A: smug 自信微笑（默认显示） -->
         <g class="face-smug">
           <circle cx="145" cy="108" r="3.8" fill="#eae0d0" />
           <circle cx="176" cy="108" r="3.8" fill="#eae0d0" />
           <path d="M 148 130 Q 162 142 175 128" fill="none" stroke="#c8a874" stroke-width="2.8" stroke-linecap="round" />
         </g>
-        <!-- 表情 B: stun 呆滞愣住（默认隐藏 opacity="0"） -->
+        <!-- 表情 B: calm 平静专注（默认隐藏 opacity="0"） -->
+        <g class="face-calm" opacity="0">
+          <circle cx="145" cy="110" r="3.5" fill="#eae0d0" />
+          <circle cx="176" cy="110" r="3.5" fill="#eae0d0" />
+          <path d="M 151 132 Q 160 136 170 132" fill="none" stroke="#eae0d0" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+        <!-- 表情 C: stun 呆滞愣住（默认隐藏 opacity="0"） -->
         <g class="face-stun" opacity="0">
           <circle cx="145" cy="108" r="5.5" fill="none" stroke="#eae0d0" stroke-width="2.4" />
           <circle cx="176" cy="108" r="5.5" fill="none" stroke="#eae0d0" stroke-width="2.4" />
           <circle cx="145" cy="108" r="2" fill="#df5e43" />
           <circle cx="176" cy="108" r="2" fill="#df5e43" />
           <line x1="150" y1="134" x2="170" y2="134" stroke="#eae0d0" stroke-width="2.8" stroke-linecap="round" />
+        </g>
+        <!-- 表情 D: shock 瞳孔收缩惊恐张嘴（默认隐藏 opacity="0"） -->
+        <g class="face-shock" opacity="0">
+          <circle cx="144" cy="106" r="8.5" fill="none" stroke="#eae0d0" stroke-width="2.6" />
+          <circle cx="176" cy="106" r="8.5" fill="none" stroke="#eae0d0" stroke-width="2.6" />
+          <circle cx="144" cy="106" r="2.2" fill="#df5e43" />
+          <circle cx="176" cy="106" r="2.2" fill="#df5e43" />
+          <ellipse cx="160" cy="136" rx="8" ry="11" fill="none" stroke="#df5e43" stroke-width="2.8" />
         </g>
       </g>
     </g>

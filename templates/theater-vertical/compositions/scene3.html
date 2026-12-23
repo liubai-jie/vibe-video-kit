@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .v-sub {
+      position: absolute;
+      left: 72px;
+      right: 120px;
+      top: 1430px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #eae0d0;
+      line-height: 1.42;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+    }
+    .hl-gold { color: #c8a874; }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
+    <!-- 竖屏中央 3D 线框螺旋上升台阶 -->
+    <svg viewBox="0 0 1080 1200" width="1080" height="1200" style="position: absolute; left: 0; top: 200px">
+      <g id="v3-spiral" stroke="#eae0d0" fill="none">
+        <ellipse cx="540" cy="980" rx="280" ry="56" fill="#090705" stroke="none" opacity="0.65" />
+        <line x1="540" y1="240" x2="540" y2="960" stroke="#c8a874" stroke-width="3" opacity="0.72" />
+        <ellipse cx="540" cy="860" rx="250" ry="78" stroke-width="2" opacity="0.52" />
+        <ellipse cx="540" cy="640" rx="250" ry="78" stroke-width="2.2" opacity="0.74" />
+        <ellipse cx="540" cy="420" rx="250" ry="78" stroke-width="2.5" opacity="0.94" />
+        <g id="v3-climber">
+          <line x1="406" y1="428" x2="400" y2="478" stroke="#eae0d0" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="424" y1="428" x2="430" y2="478" stroke="#eae0d0" stroke-width="3.2" stroke-linecap="round" />
+          <rect x="398" y="374" width="34" height="56" rx="14" fill="#18130e" stroke="#eae0d0" stroke-width="3" />
+          <circle cx="415" cy="348" r="20" fill="#18130e" stroke="#eae0d0" stroke-width="3" />
+        </g>
+      </g>
+    </svg>
+
+    <div id="v3-sub1" class="v-sub">觉得自己突然变菜了？</div>
+    <div id="v3-sub2" class="v-sub">其实是你<br /><span class="hl-gold">终于走下了愚昧之巅</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v3-spiral", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 0.05);
+    tl.fromTo("#v3-climber", { y: 6 }, { y: -6, duration: 2.5, ease: "sine.inOut" }, 0.2);
+    tl.fromTo("#v3-sub1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.25);
+    tl.to("#v3-sub1", { opacity: 0, duration: 0.2 }, 2.3);
+    tl.fromTo("#v3-sub2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 }, 2.6);
+    window.__timelines["scene3"] = tl;
+  </script>
+</template>

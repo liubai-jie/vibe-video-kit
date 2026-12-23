@@ -21,6 +21,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# 保留 MIT 开源默认 BGM（vibe-bgm.m4a）
+# 保留 MIT 开源默认 BGM（vibe-bgm.m4a）与可选自定义拟物音效采样
 !tools/assets/vibe-bgm.m4a
 !tools/assets/vibe-bgm.json
+!tools/assets/sfx/
+!tools/assets/sfx/*.wav

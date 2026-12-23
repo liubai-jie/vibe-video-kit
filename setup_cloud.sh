@@ -37,6 +37,9 @@ cp -f "$REPO_DIR/tools/minimax_defaults.json" "$TARGET_TOOLS/"
 cp -f "$REPO_DIR/tools/vendor/gsap.min.js" "$TARGET_TOOLS/vendor/"
 cp -f "$REPO_DIR/tools/assets/vibe-bgm.m4a" "$TARGET_TOOLS/assets/"
 cp -f "$REPO_DIR/tools/assets/vibe-bgm.json" "$TARGET_TOOLS/assets/"
+if [ -d "$REPO_DIR/tools/assets/sfx" ]; then
+  cp -rf "$REPO_DIR/tools/assets/sfx" "$TARGET_TOOLS/assets/"
+fi
 cp -rf "$REPO_DIR/templates/"* "$TARGET_ROOT/templates/"
 cp -rf "$REPO_DIR/components/"* "$TARGET_ROOT/components/"
 cp -f "$REPO_DIR/skills/vibe-knowledge-studio/SKILL.md" "$TARGET_SKILL/SKILL.md"

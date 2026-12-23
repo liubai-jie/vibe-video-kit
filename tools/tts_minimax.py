@@ -1,16 +1,17 @@
-"""MiniMax 黄金克隆配音「先声后画」通用引擎（Windows 与 Linux 云端通用）。
+"""MiniMax 黄金克隆配音「先声后画」通用引擎 v1.2.1（Windows 与 Linux 云端通用）。
 
 功能：
 1. 读取分段台词 JSON（格式: [{"id":"s1", "scene":1, "zh":"...", "en":"...", "pause_after":0.35}, ...]）。
 2. 自动加载 tools/minimax_defaults.json 音色配置与环境变量 MINIMAX_API_KEY。
-3. 支持 --dry-run 离线模式：未配置 API Key 时按中文语速自动合成静音占位音频并生成精确 timeline.json，便于离线测试与先行排版。
-4. 自动修剪句首句尾冗余静音，输出广播级纯净人声 narration_master.wav (+ .mp3) 与 timeline.json。
-5. 支持 --mix-bgm 一键联动 mix_vibe_audio.py 直出带 112.9 BPM 自动闪避 BGM 的成品母带。
+3. 智能文本 + 参数 Hash 缓存校验：修改任意台词文字或音色语速参数后自动重配对应片段，无需手动删缓存；亦支持 --force 强制全量重配。
+4. 零时长静音安全防护：lead_in <= 0 或 pause_after <= 0 时自动跳过静音片段生成。
+5. 支持 --dry-run 离线模式与 --mix-bgm 自动闪避混音。
 
 用法：
-  python tts_minimax.py --script segments.json --out-dir ./project [--mix-bgm] [--dry-run]
+  python tts_minimax.py --script segments.json --out-dir ./project [--mix-bgm] [--force] [--dry-run]
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -40,6 +41,12 @@ def read_api_key() -> str:
         except OSError:
             return ""
     return ""
+
+
+def compute_segment_hash(text: str, cfg: dict) -> str:
+    """计算台词文本与音色配置联合指纹，确保文案或语速改动后缓存自动更新。"""
+    payload = json.dumps({"text": text, "cfg": cfg}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 
 def call_minimax_tts(api_key: str, defaults: dict, text: str, out_mp3: Path) -> None:
@@ -89,6 +96,7 @@ def build_voiceover(
     lead_in: float = 0.35,
     fps: int = 30,
     dry_run: bool = False,
+    force: bool = False,
     mix_bgm: bool = False,
     sfx_cues: list[dict] | None = None,
 ) -> dict:
@@ -105,16 +113,18 @@ def build_voiceover(
     clips_dir = audio_dir / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
 
+    lead_in = max(0.0, float(lead_in))
     cursor = lead_in
     timeline_segments: list[dict] = []
     concat_inputs: list[Path] = []
 
-    lead_wav = clips_dir / "00_lead.wav"
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{lead_in:.3f}", "-c:a", "pcm_s16le", str(lead_wav)],
-        check=True,
-    )
-    concat_inputs.append(lead_wav)
+    if lead_in > 0.0:
+        lead_wav = clips_dir / "00_lead.wav"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{lead_in:.3f}", "-c:a", "pcm_s16le", str(lead_wav)],
+            check=True,
+        )
+        concat_inputs.append(lead_wav)
 
     chars_per_sec = 4.6 * float(cfg.get("speed", 1.22))
 
@@ -123,7 +133,9 @@ def build_voiceover(
         scene_no = int(seg.get("scene", idx + 1))
         zh_text = str(seg["zh"]).strip()
         en_text = str(seg.get("en", "")).strip()
-        pause_after = float(seg.get("pause_after", 0.35))
+        pause_after = max(0.0, float(seg.get("pause_after", 0.35)))
+        expect_hash = compute_segment_hash(zh_text, cfg)
+        hash_file = clips_dir / f"{seg_id}.sha256"
 
         wav_path = clips_dir / f"{seg_id}.wav"
         if dry_run:
@@ -132,10 +144,14 @@ def build_voiceover(
                 ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{est_dur:.3f}", "-c:a", "pcm_s16le", str(wav_path)],
                 check=True,
             )
+            hash_file.write_text(expect_hash, encoding="utf-8")
         else:
             mp3_path = clips_dir / f"{seg_id}.mp3"
-            if not mp3_path.exists():
+            cached_hash = hash_file.read_text(encoding="utf-8").strip() if hash_file.is_file() else ""
+            need_regen = force or (not mp3_path.is_file()) or (cached_hash != expect_hash)
+            if need_regen:
                 call_minimax_tts(api_key, cfg, zh_text, mp3_path)
+                hash_file.write_text(expect_hash, encoding="utf-8")
                 time.sleep(0.28)
             subprocess.run(
                 [
@@ -157,6 +173,7 @@ def build_voiceover(
                 "end": round(end_t, 3),
                 "duration": round(dur, 3),
                 "pause_after": pause_after,
+                "hash": expect_hash,
                 "zh": zh_text,
                 "en": en_text,
             }
@@ -164,13 +181,14 @@ def build_voiceover(
         concat_inputs.append(wav_path)
         cursor = end_t
 
-        pause_wav = clips_dir / f"{seg_id}_pause.wav"
-        subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{pause_after:.3f}", "-c:a", "pcm_s16le", str(pause_wav)],
-            check=True,
-        )
-        concat_inputs.append(pause_wav)
-        cursor += pause_after
+        if pause_after > 0.0:
+            pause_wav = clips_dir / f"{seg_id}_pause.wav"
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{pause_after:.3f}", "-c:a", "pcm_s16le", str(pause_wav)],
+                check=True,
+            )
+            concat_inputs.append(pause_wav)
+            cursor += pause_after
 
     concat_txt = audio_dir / "concat_list.txt"
     concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in concat_inputs), encoding="utf-8")
@@ -201,7 +219,6 @@ def build_voiceover(
 
     total_duration = probe_duration(final_audio)
 
-    # 聚合每个场景的精确起止边界
     scenes_map: dict[int, dict] = {}
     for s in timeline_segments:
         sc = s["scene"]
@@ -235,13 +252,14 @@ def build_voiceover(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MiniMax 先声后画配音与时间轴生成引擎")
+    parser = argparse.ArgumentParser(description="MiniMax 先声后画配音与时间轴生成引擎 v1.2.1")
     parser.add_argument("--script", required=True, type=Path, help="分段台词 JSON 路径")
     parser.add_argument("--out-dir", required=True, type=Path, help="输出工程根目录")
     parser.add_argument("--lead-in", type=float, default=0.35, help="片头静音缓冲秒数")
     parser.add_argument("--fps", type=int, default=30, help="目标视频帧率")
     parser.add_argument("--mix-bgm", action="store_true", help="同时混入 112.9 BPM 自动闪避 BGM")
     parser.add_argument("--sfx", type=Path, default=None, help="可选音效打点 JSON（配合 --mix-bgm）")
+    parser.add_argument("--force", action="store_true", help="忽略本地哈希缓存，强制重新调用 TTS 合成全部片段")
     parser.add_argument("--dry-run", action="store_true", help="离线无密钥模式：按语速估算时长并生成占位静音与 timeline.json")
     args = parser.parse_args()
 
@@ -253,6 +271,7 @@ def main() -> None:
         lead_in=args.lead_in,
         fps=args.fps,
         dry_run=args.dry_run,
+        force=args.force,
         mix_bgm=args.mix_bgm,
         sfx_cues=cues,
     )

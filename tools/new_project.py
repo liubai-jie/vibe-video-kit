@@ -102,11 +102,11 @@ def rescale_composition_timeline(hf_dir: Path, new_dur: float) -> dict:
 
     idx_path.write_text(html, encoding="utf-8")
 
-    # 3. 同步更新 compositions/overlay.html 中跨全片的进度条/粒子补间 duration
+    # 3. 同步更新 compositions/overlay.html 中的 TOTAL_DUR 常量（驱动节拍循环次数、体积光呼吸周期与粒子漂移）
     ov_path = hf_dir / "compositions" / "overlay.html"
     if ov_path.is_file():
         ov_txt = ov_path.read_text(encoding="utf-8")
-        # 替换与原总时长相等的 GSAP duration 参数
+        ov_txt = re.sub(r"(const\s+TOTAL_DUR\s*=\s*)[0-9.]+(\s*;)", rf"\g<1>{new_dur:.2f}\2", ov_txt)
         for cand in {f"{orig_dur:.2f}", f"{orig_dur:.1f}", str(int(orig_dur)) if orig_dur.is_integer() else ""}:
             if cand:
                 ov_txt = re.sub(rf"(duration:\s*){re.escape(cand)}(\b)", rf"\g<1>{new_dur:.2f}\2", ov_txt)

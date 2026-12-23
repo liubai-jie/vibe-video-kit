@@ -1,0 +1,96 @@
+<!--
+  暖棕剧场电影风 · 可复用标准组件片段库（直接复制粘贴进任意 scene*.html 使用）
+  配色基准：
+    剧场底色 #17120d ~ #292016 | 主墨线 #eae0d0 | 香槟金 #c8a874 | 珊瑚红警报 #df5e43 | 暖米白纸张 #f2ead9
+-->
+
+<!-- 1. 贴胶带暖米白纸质道具卡（支持试卷、公式单、手绘草图） -->
+<style>
+  .vibe-paper-card {
+    position: relative;
+    background: #f2ead9;
+    color: #2c241b;
+    border-radius: 4px;
+    padding: 40px 46px;
+    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.62), 0 4px 12px rgba(0, 0, 0, 0.34);
+  }
+  .vibe-paper-tape {
+    position: absolute;
+    top: -13px;
+    width: 96px;
+    height: 26px;
+    background: rgba(214, 198, 168, 0.60);
+    border-left: 1px dashed rgba(120, 100, 72, 0.25);
+    border-right: 1px dashed rgba(120, 100, 72, 0.25);
+  }
+</style>
+<div class="vibe-paper-card">
+  <div class="vibe-paper-tape" style="left: 36px"></div>
+  <div class="vibe-paper-tape" style="right: 36px"></div>
+  <!-- 纸面内容放这里 -->
+</div>
+
+<!-- 2. 极简白线小人 4 态表情骨骼组（smug 自信 / calm 平静 / stun 呆滞 / shock 瞳孔收缩） -->
+<svg viewBox="0 0 320 480" width="320" height="480">
+  <!-- 脚底剧场聚光环 -->
+  <ellipse cx="160" cy="436" rx="125" ry="20" fill="none" stroke="#c8a874" stroke-width="1.2" opacity="0.28" />
+  <ellipse cx="160" cy="436" rx="82" ry="13" fill="#c8a874" opacity="0.08" />
+
+  <g class="vibe-stickman">
+    <path d="M 142 308 L 134 428" stroke="#eae0d0" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M 178 308 L 186 428" stroke="#eae0d0" stroke-width="3.8" stroke-linecap="round" />
+    <g class="vibe-upper">
+      <path class="arm-l" d="M 126 196 Q 84 232 120 268" fill="none" stroke="#eae0d0" stroke-width="3.8" stroke-linecap="round" />
+      <path class="arm-r" d="M 194 196 Q 242 204 268 172" fill="none" stroke="#eae0d0" stroke-width="3.8" stroke-linecap="round" />
+      <rect x="122" y="178" width="76" height="134" rx="34" fill="#1b1510" stroke="#eae0d0" stroke-width="3.5" />
+      <path d="M 148 180 L 160 198 L 172 180" fill="none" stroke="#c8a874" stroke-width="2.4" stroke-linejoin="round" />
+      <g class="vibe-head">
+        <circle cx="160" cy="114" r="48" fill="#1b1510" stroke="#eae0d0" stroke-width="3.5" />
+        <!-- 表情 A: smug 自信微笑 -->
+        <g class="face-smug">
+          <circle cx="145" cy="108" r="3.8" fill="#eae0d0" />
+          <circle cx="176" cy="108" r="3.8" fill="#eae0d0" />
+          <path d="M 148 130 Q 162 142 175 128" fill="none" stroke="#c8a874" stroke-width="2.8" stroke-linecap="round" />
+        </g>
+        <!-- 表情 B: stun 呆滞愣住（默认隐藏 opacity="0"） -->
+        <g class="face-stun" opacity="0">
+          <circle cx="145" cy="108" r="5.5" fill="none" stroke="#eae0d0" stroke-width="2.4" />
+          <circle cx="176" cy="108" r="5.5" fill="none" stroke="#eae0d0" stroke-width="2.4" />
+          <circle cx="145" cy="108" r="2" fill="#df5e43" />
+          <circle cx="176" cy="108" r="2" fill="#df5e43" />
+          <line x1="150" y1="134" x2="170" y2="134" stroke="#eae0d0" stroke-width="2.8" stroke-linecap="round" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<!-- 3. 3D 线框螺旋上升台阶（象征"看似原地打转，实则认知升维"） -->
+<svg viewBox="0 0 500 560" width="500" height="560">
+  <g stroke="#eae0d0" fill="none">
+    <ellipse cx="250" cy="492" rx="176" ry="34" fill="#090705" stroke="none" opacity="0.65" />
+    <line x1="250" y1="76" x2="250" y2="480" stroke="#c8a874" stroke-width="2.4" opacity="0.7" />
+    <ellipse cx="250" cy="424" rx="156" ry="48" stroke-width="1.6" opacity="0.52" />
+    <ellipse cx="250" cy="300" rx="156" ry="48" stroke-width="1.8" opacity="0.72" />
+    <ellipse cx="250" cy="176" rx="156" ry="48" stroke-width="2.0" opacity="0.92" />
+  </g>
+</svg>
+
+<!-- 4. 无边框底部电影级粗宋体字幕（零 UI 干扰） -->
+<style>
+  .vibe-theater-sub {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 700;
+    color: #eae0d0;
+    letter-spacing: 0.05em;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+  }
+  .vibe-theater-sub .hl-gold { color: #c8a874; }
+  .vibe-theater-sub .hl-red { color: #e06348; }
+</style>

@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-stage {
+      position: relative;
+      width: 1680px;
+      height: 870px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(212, 163, 89, 0.34);
+      background: linear-gradient(155deg, rgba(24, 17, 9, 0.76) 0%, rgba(7, 6, 4, 0.92) 100%);
+      padding: 42px 66px;
+      display: flex;
+      flex-direction: column;
+    }
+    .s4-top { display: flex; justify-content: space-between; align-items: flex-end; }
+    .s4-kicker { font-family: var(--font-sans); font-size: 20px; letter-spacing: 0.18em; color: #c99b56; margin-bottom: 10px; }
+    .s4-title { font-family: var(--font-serif); font-size: 60px; font-weight: 700; color: #f5eedc; line-height: 1.2; }
+    .s4-title span { color: #f5a623; text-shadow: 0 0 36px rgba(245, 166, 35, 0.45); }
+    .s4-formula {
+      padding: 12px 26px;
+      border-radius: 12px;
+      background: rgba(14, 10, 6, 0.9);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: #f5a623;
+    }
+    .s4-chart-wrap {
+      margin-top: 24px;
+      flex: 1;
+      border-radius: 18px;
+      background: rgba(9, 7, 5, 0.86);
+      border: 1px solid rgba(212, 163, 89, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-width="1920" data-height="1080">
+    <div id="s4-stage" class="s4-stage">
+      <div class="s4-top">
+        <div>
+          <div class="s4-kicker">03 · 对数时间塌陷 · LOGARITHMIC COMPRESSION</div>
+          <div id="s4-title" class="s4-title"><span>18 岁</span>，你就走完了主观人生的<span>一半</span></div>
+        </div>
+        <div id="s4-formula" class="s4-formula">T(sub) = k · ln(Age)</div>
+      </div>
+
+      <div class="s4-chart-wrap">
+        <svg viewBox="0 0 1500 580" width="1500" height="580">
+          <defs>
+            <linearGradient id="s4-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f5a623" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#f5a623" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+
+          <!-- 网格线 -->
+          <line x1="110" y1="88" x2="1420" y2="88" stroke="#2c2216" stroke-width="1" />
+          <line x1="110" y1="192" x2="1420" y2="192" stroke="#261d13" stroke-width="1" />
+          <line x1="110" y1="296" x2="1420" y2="296" stroke="#47351e" stroke-width="1.5" stroke-dasharray="8 8" />
+          <line x1="110" y1="400" x2="1420" y2="400" stroke="#261d13" stroke-width="1" />
+          <line x1="110" y1="504" x2="1420" y2="504" stroke="#5e4627" stroke-width="2" />
+
+          <!-- 纵轴 -->
+          <text x="94" y="95" text-anchor="end" fill="#c99b56" font-family="Consolas" font-size="18">100%</text>
+          <text x="94" y="199" text-anchor="end" fill="#9a7d52" font-family="Consolas" font-size="16">75%</text>
+          <text x="94" y="303" text-anchor="end" fill="#f5a623" font-family="Consolas" font-size="20" font-weight="700">50%</text>
+          <text x="94" y="407" text-anchor="end" fill="#9a7d52" font-family="Consolas" font-size="16">25%</text>
+          <text x="94" y="511" text-anchor="end" fill="#8b7355" font-family="Consolas" font-size="18">0%</text>
+
+          <!-- 横轴 -->
+          <text x="110" y="544" text-anchor="middle" fill="#8b7355" font-family="Consolas" font-size="18">0 岁</text>
+          <text x="404" y="544" text-anchor="middle" fill="#f5a623" font-family="YaHeiLocal, sans-serif" font-size="22" font-weight="700">18 岁</text>
+          <text x="765" y="544" text-anchor="middle" fill="#c99b56" font-family="YaHeiLocal, sans-serif" font-size="19">40 岁</text>
+          <text x="1420" y="544" text-anchor="middle" fill="#8b7355" font-family="Consolas" font-size="18">80 岁</text>
+
+          <!-- 曲线下方暖金光影面积 -->
+          <path id="s4-area" d="M 110 504 C 175 410, 260 338, 404 296 C 620 232, 960 156, 1420 88 L 1420 504 Z" fill="url(#s4-area-grad)" opacity="0" />
+
+          <!-- 匀速物理线 -->
+          <line x1="110" y1="504" x2="1420" y2="88" stroke="#645849" stroke-width="2.5" stroke-dasharray="10 8" />
+          <text x="1130" y="218" fill="#8b7d6b" font-family="YaHeiLocal, sans-serif" font-size="19">物理时钟（匀速流逝）</text>
+
+          <!-- 主观对数曲线 -->
+          <path
+            id="s4-log-curve"
+            d="M 110 504 C 175 410, 260 338, 404 296 C 620 232, 960 156, 1420 88"
+            fill="none"
+            stroke="#f5a623"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-dasharray="1520"
+            stroke-dashoffset="1520"
+          />
+
+          <!-- 节点 1：18 岁 = 50% 主观人生中点（卡全局 25.63s slam 重音！） -->
+          <g id="s4-node-18" opacity="0">
+            <line x1="404" y1="296" x2="404" y2="504" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="6 6" />
+            <circle cx="404" cy="296" r="24" fill="#f5a623" opacity="0.24" />
+            <circle cx="404" cy="296" r="10" fill="#fff7e6" stroke="#f5a623" stroke-width="4" />
+            <rect x="442" y="324" width="446" height="106" rx="14" fill="#181109" stroke="#f5a623" stroke-width="2" />
+            <text x="470" y="366" fill="#f5a623" font-family="SongLocal, serif" font-size="30" font-weight="700">18 岁 = 主观人生中点</text>
+            <text x="470" y="406" fill="#e6dbc4" font-family="YaHeiLocal, sans-serif" font-size="19">后 62 年的体感长度，只抵得上前面 18 年</text>
+          </g>
+
+          <!-- 节点 2：40 岁 = 75% -->
+          <g id="s4-node-40" opacity="0">
+            <line x1="765" y1="196" x2="765" y2="504" stroke="#c99b56" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.7" />
+            <circle cx="765" cy="196" r="9" fill="#fde68a" stroke="#c99b56" stroke-width="3" />
+            <rect x="650" y="108" width="234" height="62" rx="10" fill="#140e08" stroke="#c99b56" stroke-width="1.5" />
+            <text x="767" y="136" text-anchor="middle" fill="#fde68a" font-family="YaHeiLocal, sans-serif" font-size="19">40 岁：体感已走过 75%</text>
+            <text x="767" y="159" text-anchor="middle" fill="#9a7d52" font-family="Consolas" font-size="14">REMAINING 25% COMPRESSED</text>
+          </g>
+
+          <text x="1420" y="64" text-anchor="end" fill="#8b7355" font-family="Consolas" font-size="15">SCHEMATIC MODEL // LOGARITHMIC PERCEPTION CURVE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-stage", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#s4-stage", { rotationX: 6, rotationY: 3.5, scale: 0.96 }, { rotationX: 0, rotationY: -1.5, scale: 1.0, duration: 8.4, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#s4-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s4-formula", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.36, ease: "power2.out" }, 0.38);
+
+    tl.fromTo("#s4-log-curve", { strokeDashoffset: 1520 }, { strokeDashoffset: 0, duration: 3.6, ease: "power2.inOut" }, 0.4);
+    tl.to("#s4-area", { opacity: 1, duration: 1.6, ease: "power1.out" }, 1.8);
+
+    // 局部 t=4.25s（全局 25.62s slam 鼓点！）引爆 18 岁中点标注
+    tl.fromTo("#s4-node-18", { opacity: 0, scale: 0.88, svgOrigin: "404 296" }, { opacity: 1, scale: 1, svgOrigin: "404 296", duration: 0.44, ease: "back.out(1.7)" }, 4.22);
+    // 局部 t=5.8s 弹出 40 岁 75% 标注
+    tl.fromTo("#s4-node-40", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 5.8);
+
+    window.__timelines["scene4"] = tl;
+  </script>
+</template>

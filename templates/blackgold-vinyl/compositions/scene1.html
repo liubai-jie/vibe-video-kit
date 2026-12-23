@@ -1,0 +1,152 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-deck {
+      position: relative;
+      width: 1580px;
+      height: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-frame {
+      position: absolute;
+      border-radius: 28px;
+      border: 1.5px solid rgba(212, 163, 89, 0.28);
+      pointer-events: none;
+    }
+    .s1-f1 {
+      inset: 0;
+      background: linear-gradient(155deg, rgba(28, 20, 11, 0.56) 0%, rgba(9, 7, 5, 0.84) 100%);
+      border-color: rgba(212, 163, 89, 0.38);
+    }
+    .s1-f2 { inset: 26px; border-color: rgba(212, 163, 89, 0.19); }
+    .s1-f3 { inset: 54px; border-color: rgba(212, 163, 89, 0.10); }
+    .s1-badge {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      margin-left: -340px;
+      width: 680px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      color: #c99b56;
+    }
+    /* 左右对称感官遥测微卡（丰富画面层次，与居中大字拉开呼吸空间） */
+    .s1-side {
+      position: absolute;
+      top: 446px;
+      width: 230px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(12, 9, 6, 0.78);
+      border: 1px solid rgba(201, 155, 86, 0.24);
+    }
+    .s1-side-l { left: 78px; }
+    .s1-side-r { right: 78px; text-align: right; }
+    .s1-side-k { font-family: var(--font-mono); font-size: 13px; color: #8c7654; letter-spacing: 0.1em; }
+    .s1-side-v { margin-top: 6px; font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: #f5a623; }
+    .s1-side-d { margin-top: 4px; font-family: var(--font-sans); font-size: 14px; color: #b8a68a; }
+    .s1-copy {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      margin-top: -120px;
+    }
+    .s1-line {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.46;
+      opacity: 0;
+    }
+    .s1-l1 { font-size: 54px; color: #e6dbc4; }
+    .s1-l2 { font-size: 70px; color: #f5a623; text-shadow: 0 0 36px rgba(245, 166, 35, 0.42); margin-top: 6px; }
+    .s1-l3 { font-size: 52px; color: #e6dbc4; margin-top: 26px; }
+    .s1-l4 { font-size: 84px; color: #f5eedc; text-shadow: 0 0 42px rgba(245, 166, 35, 0.5); margin-top: 6px; }
+    .s1-l4 span { color: #f5a623; }
+    .s1-dial-wrap {
+      position: absolute;
+      bottom: -82px;
+      left: 50%;
+      margin-left: -210px;
+      width: 420px;
+      height: 420px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1920" data-height="1080">
+    <div id="s1-deck" class="s1-deck">
+      <div class="s1-frame s1-f1"></div>
+      <div class="s1-frame s1-f2"></div>
+      <div class="s1-frame s1-f3"></div>
+
+      <div id="s1-badge" class="s1-badge">01 · 建议戴上耳机 · HEADPHONES ON</div>
+
+      <div id="s1-side-l" class="s1-side s1-side-l">
+        <div class="s1-side-k">AGE 08 · SUMMER</div>
+        <div class="s1-side-v">SLOW 0.2x</div>
+        <div class="s1-side-d">童年暑假漫长感</div>
+      </div>
+      <div id="s1-side-r" class="s1-side s1-side-r">
+        <div class="s1-side-k">AGE 35 · 1 YEAR</div>
+        <div class="s1-side-v" style="color:#ef5350">FAST 4.0x</div>
+        <div class="s1-side-d">成年年份加速感</div>
+      </div>
+
+      <div class="s1-copy">
+        <div id="s1-l1" class="s1-line s1-l1">你有没有觉得</div>
+        <div id="s1-l2" class="s1-line s1-l2">小时候一个暑假，漫长得像一辈子</div>
+        <div id="s1-l3" class="s1-line s1-l3">而长大后的一年</div>
+        <div id="s1-l4" class="s1-line s1-l4"><span>一眨眼</span>，就没了？</div>
+      </div>
+
+      <div class="s1-dial-wrap">
+        <svg viewBox="0 0 420 420" width="420" height="420">
+          <defs>
+            <radialGradient id="s1-g" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f5a623" stop-opacity="0.34" />
+              <stop offset="68%" stop-color="#f5a623" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#060504" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="210" cy="210" r="198" fill="url(#s1-g)" />
+          <circle cx="210" cy="210" r="172" fill="none" stroke="#c99b56" stroke-width="2" opacity="0.6" />
+          <circle cx="210" cy="210" r="150" fill="none" stroke="#f5a623" stroke-width="3" stroke-dasharray="2 12" opacity="0.55" />
+          <circle cx="210" cy="210" r="102" fill="none" stroke="#c99b56" stroke-width="1.2" opacity="0.38" />
+          <g id="s1-needle">
+            <line x1="210" y1="210" x2="210" y2="48" stroke="#f5a623" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="210" cy="48" r="6" fill="#fff7e6" />
+          </g>
+          <circle cx="210" cy="210" r="9" fill="#f5a623" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-deck", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-deck", { rotationX: 10, rotationY: -3.5, rotationZ: -1.8, scale: 0.96 }, { rotationX: 3, rotationY: 1, rotationZ: -0.4, scale: 1.02, duration: 6.45, ease: "sine.inOut" }, 0);
+
+    tl.fromTo("#s1-badge", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.12);
+    tl.fromTo("#s1-l1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s1-l2", { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power3.out" }, 1.18);
+    tl.fromTo("#s1-side-l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 1.71);
+    tl.fromTo("#s1-l3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.77);
+    tl.fromTo("#s1-l4", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 4.37);
+    tl.fromTo("#s1-side-r", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, 4.50);
+
+    tl.fromTo("#s1-needle", { rotation: -45, svgOrigin: "210 210" }, { rotation: 225, svgOrigin: "210 210", duration: 6.45, ease: "power1.in" }, 0);
+    window.__timelines["scene1"] = tl;
+  </script>
+</template>

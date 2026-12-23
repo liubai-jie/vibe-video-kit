@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* 顶部极低调出处微字 */
+    .s1-cite {
+      position: absolute;
+      left: 72px;
+      top: 52px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: rgba(234, 224, 208, 0.36);
+      letter-spacing: 0.08em;
+    }
+    /* 右侧：真实贴胶带暖米白纸质成绩单（彻底打破纯暗黑单调！） */
+    .paper-sheet {
+      position: absolute;
+      right: 220px;
+      top: 168px;
+      width: 680px;
+      height: 620px;
+      background: #f2ead9;
+      color: #2c241b;
+      border-radius: 4px;
+      padding: 46px 52px;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .tape {
+      position: absolute;
+      width: 112px;
+      height: 30px;
+      background: rgba(214, 198, 168, 0.58);
+      border-left: 1px dashed rgba(120, 100, 72, 0.25);
+      border-right: 1px dashed rgba(120, 100, 72, 0.25);
+    }
+    .tape-l { top: -14px; left: 48px; }
+    .tape-r { top: -14px; right: 48px; }
+    .paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #2c241b;
+      padding-bottom: 16px;
+    }
+    .paper-title { font-family: var(--font-serif); font-size: 38px; font-weight: 700; color: #261f17; }
+    .paper-day { font-family: var(--font-mono); font-size: 18px; color: #6e5c47; }
+    .paper-rows { margin-top: 34px; display: flex; flex-direction: column; gap: 28px; }
+    .paper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(44, 36, 27, 0.22);
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: #463a2c;
+    }
+    .red-x {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 700;
+      color: #d64531;
+      opacity: 0;
+    }
+    .score-stamp {
+      position: absolute;
+      right: 46px;
+      bottom: 40px;
+      text-align: right;
+      opacity: 0;
+    }
+    .score-big { font-family: var(--font-serif); font-size: 56px; font-weight: 700; color: #d64531; line-height: 1.1; }
+    .score-sub { margin-top: 6px; font-family: var(--font-sans); font-size: 20px; color: #7a3e32; }
+    /* 底部无边框奶白粗宋体字幕 */
+    .sub-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #eae0d0;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+    }
+    .sub-line .hl-red { color: #e06348; }
+    .sub-line .hl-gold { color: #c8a874; }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1920" data-height="1080">
+    <div class="s1-cite">1999 / Kruger & Dunning · 逻辑与推理测验</div>
+
+    <!-- 左侧：剧场聚光舞台 + 极简黑底白线小人 -->
+    <svg viewBox="0 0 920 960" width="920" height="960" style="position: absolute; left: 40px; top: 40px">
+      <!-- 脚底同心椭圆聚光光晕 -->
+      <ellipse cx="440" cy="740" rx="185" ry="30" fill="none" stroke="#c8a874" stroke-width="1.2" opacity="0.28" />
+      <ellipse cx="440" cy="740" rx="125" ry="20" fill="#c8a874" opacity="0.08" />
+
+      <!-- 头顶自信气泡 -->
+      <g id="s1-bubble" opacity="0">
+        <rect x="266" y="182" width="356" height="74" rx="37" fill="#221b14" stroke="#c8a874" stroke-width="1.8" />
+        <text x="444" y="229" text-anchor="middle" fill="#c8a874" font-family="SongLocal, serif" font-size="30" font-weight="700">“稳了，至少前 30%”</text>
+      </g>
+
+      <!-- 极简白线小人（深色填充 + 细腻米白描边，致敬沃壤极简角色） -->
+      <g id="s1-guy">
+        <!-- 双腿 -->
+        <path d="M 418 590 L 408 732" stroke="#eae0d0" stroke-width="4" stroke-linecap="round" />
+        <path d="M 462 590 L 472 732" stroke="#eae0d0" stroke-width="4" stroke-linecap="round" />
+        <g id="s1-upper">
+          <!-- 左手叉腰 -->
+          <path d="M 402 464 Q 354 504 396 544" fill="none" stroke="#eae0d0" stroke-width="4" stroke-linecap="round" />
+          <!-- 右手指着右侧考卷 -->
+          <path id="s1-arm-r" d="M 478 464 Q 534 472 566 436" fill="none" stroke="#eae0d0" stroke-width="4" stroke-linecap="round" />
+          <!-- 躯干 -->
+          <rect x="398" y="446" width="84" height="148" rx="36" fill="#1b1510" stroke="#eae0d0" stroke-width="3.5" />
+          <!-- 极简领口小细节 -->
+          <path d="M 426 448 L 440 468 L 454 448" fill="none" stroke="#c8a874" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- 头部 -->
+          <g id="s1-head">
+            <circle cx="440" cy="376" r="54" fill="#1b1510" stroke="#eae0d0" stroke-width="3.5" />
+            <!-- 表情 1：自信微笑 -->
+            <g id="s1-face-smug">
+              <circle cx="424" cy="370" r="4" fill="#eae0d0" />
+              <circle cx="458" cy="370" r="4" fill="#eae0d0" />
+              <path d="M 428 394 Q 442 406 456 392" fill="none" stroke="#c8a874" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <!-- 表情 2：发卷瞬间呆住 -->
+            <g id="s1-face-stun" opacity="0">
+              <circle cx="424" cy="370" r="6" fill="none" stroke="#eae0d0" stroke-width="2.5" />
+              <circle cx="458" cy="370" r="6" fill="none" stroke="#eae0d0" stroke-width="2.5" />
+              <circle cx="424" cy="370" r="2" fill="#e06348" />
+              <circle cx="458" cy="370" r="2" fill="#e06348" />
+              <line x1="430" y1="398" x2="452" y2="398" stroke="#eae0d0" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 右侧：贴胶带暖米白纸质成绩单 -->
+    <div id="s1-paper" class="paper-sheet">
+      <div class="tape tape-l"></div>
+      <div class="tape tape-r"></div>
+      <div class="paper-head">
+        <div class="paper-title">逻辑与推理测验</div>
+        <div class="paper-day">TEST · 01</div>
+      </div>
+      <div class="paper-rows">
+        <div class="paper-row"><span>01. 归纳推理与反例识别</span><span id="s1-x1" class="red-x">×</span></div>
+        <div class="paper-row"><span>02. 条件概率直觉判断</span><span id="s1-x2" class="red-x">×</span></div>
+        <div class="paper-row"><span>03. 样本偏差与归因误差</span><span id="s1-x3" class="red-x">×</span></div>
+        <div class="paper-row"><span>04. 自我答题准确率预估：62%</span><span id="s1-x4" class="red-x">×</span></div>
+      </div>
+      <div id="s1-stamp" class="score-stamp">
+        <div class="score-big">实际：倒数 12%</div>
+        <div class="score-sub">比自己估的，足足低了 50 个百分位</div>
+      </div>
+    </div>
+
+    <div id="s1-sub-1" class="sub-line">刚学了三天，感觉自己已经<span class="hl-gold">摸透了门道</span></div>
+    <div id="s1-sub-2" class="sub-line">结果卷子发下来，排在<span class="hl-red">倒数第 12%</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-paper", { opacity: 0, y: 24, rotation: 3.5 }, { opacity: 1, y: 0, rotation: 1.4, duration: 0.65, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s1-guy", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 0.05);
+    tl.fromTo("#s1-bubble", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, 0.45);
+    tl.fromTo("#s1-sub-1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 0.25);
+
+    // 2.2s 开始：红叉接连盖章！小人表情呆住，字幕切换
+    tl.to("#s1-sub-1", { opacity: 0, duration: 0.22 }, 2.1);
+    tl.fromTo("#s1-sub-2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 2.32);
+    tl.to("#s1-bubble", { opacity: 0, y: -10, duration: 0.25 }, 2.2);
+
+    ["#s1-x1", "#s1-x2", "#s1-x3", "#s1-x4"].forEach((sel, i) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.in" }, 2.25 + i * 0.26);
+    });
+    tl.fromTo("#s1-stamp", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 3.35);
+
+    // 小人愣住轻微后仰
+    tl.to("#s1-face-smug", { opacity: 0, duration: 0.1 }, 2.6);
+    tl.to("#s1-face-stun", { opacity: 1, duration: 0.15 }, 2.65);
+    tl.to("#s1-head", { rotation: -7, svgOrigin: "440 430", duration: 0.45, ease: "power2.out" }, 2.7);
+    window.__timelines["scene1"] = tl;
+  </script>
+</template>

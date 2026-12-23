@@ -1,0 +1,26 @@
+# 严禁提交任何密钥与本地敏感配置
+.env
+*.env
+*api_key*
+*secret*
+*token*
+
+# 忽略大体积成片视频、临时音频与版权系统字体
+*.mp4
+*.mov
+*.wav
+*.ttc
+*.ttf
+*.TTF
+*.otf
+preview_frames*/
+node_modules/
+.hyperframes/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 保留 MIT 开源默认 BGM（vibe-bgm.m4a）
+!tools/assets/vibe-bgm.m4a
+!tools/assets/vibe-bgm.json

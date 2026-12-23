@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "SongLocal";
+        src: url("assets/fonts/STSONG.TTF") format("truetype");
+        font-weight: 400 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "YaHeiLocal";
+        src: url("assets/fonts/msyhbd.ttc") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        --bg-deep: #060504;
+        --cream: #f5eedc;
+        --gold: #f5a623;
+        --gold-soft: #c99b56;
+        --crimson: #ef5350;
+        --teal: #34d399;
+        --font-serif: "SongLocal", serif;
+        --font-sans: "YaHeiLocal", sans-serif;
+        --font-mono: "Consolas", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-deep);
+        color: var(--cream);
+        font-family: var(--font-serif);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 76% 64% at 50% 48%, rgba(46, 31, 14, 0.74) 0%, rgba(13, 9, 6, 0.94) 58%, #050403 100%),
+          #050403;
+      }
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(201, 155, 86, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(201, 155, 86, 0.045) 1px, transparent 1px);
+        background-size: 80px 80px;
+        pointer-events: none;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="55.60"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="bg-grid"></div>
+
+      <div id="scene1" class="clip scene-host" data-composition-id="scene1" data-composition-src="compositions/scene1.html" data-track-kind="graphics" data-start="0" data-duration="6.50" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="scene2" class="clip scene-host" data-composition-id="scene2" data-composition-src="compositions/scene2.html" data-track-kind="graphics" data-start="6.50" data-duration="6.37" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 11"></div>
+      <div id="scene3" class="clip scene-host" data-composition-id="scene3" data-composition-src="compositions/scene3.html" data-track-kind="graphics" data-start="12.87" data-duration="8.50" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 12"></div>
+      <div id="scene4" class="clip scene-host" data-composition-id="scene4" data-composition-src="compositions/scene4.html" data-track-kind="graphics" data-start="21.37" data-duration="8.51" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 13"></div>
+      <div id="scene5" class="clip scene-host" data-composition-id="scene5" data-composition-src="compositions/scene5.html" data-track-kind="graphics" data-start="29.88" data-duration="8.50" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 14"></div>
+      <div id="scene6" class="clip scene-host" data-composition-id="scene6" data-composition-src="compositions/scene6.html" data-track-kind="graphics" data-start="38.38" data-duration="8.50" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 15"></div>
+      <div id="scene7" class="clip scene-host" data-composition-id="scene7" data-composition-src="compositions/scene7.html" data-track-kind="graphics" data-start="46.88" data-duration="8.72" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 16"></div>
+
+      <div id="overlay" class="clip scene-host" data-composition-id="overlay" data-composition-src="compositions/overlay.html" data-track-kind="graphics" data-start="0" data-duration="55.60" data-track-index="2" data-width="1920" data-height="1080" style="z-index: 40"></div>
+
+      <audio id="bgm-full" class="clip" src="assets/audio/bgm_full.mp3" data-start="0" data-duration="55.60" data-track-index="0"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.set("#root", { opacity: 1 }, 0);
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "SongLocal";
+        src: url("assets/fonts/STSONG.TTF") format("truetype");
+        font-weight: 400 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "YaHeiLocal";
+        src: url("assets/fonts/msyhbd.ttc") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        --bg-warm: #17120d;
+        --ink: #eae0d0;
+        --gold: #c8a874;
+        --coral: #df5e43;
+        --paper: #f2ead9;
+        --paper-ink: #2c241b;
+        --font-serif: "SongLocal", serif;
+        --font-sans: "YaHeiLocal", sans-serif;
+        --font-mono: "Consolas", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-warm);
+        color: var(--ink);
+        font-family: var(--font-serif);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        /* 深暖焦糖褐剧场底色 + 底部柔和暗角 */
+        background:
+          radial-gradient(ellipse 68% 60% at 46% 42%, #292016 0%, #18130e 58%, #0e0b08 100%);
+      }
+      .scene-host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.90" data-width="1920" data-height="1080">
+      <div id="scene1" class="clip scene-host" data-composition-id="scene1" data-composition-src="compositions/scene1.html" data-track-kind="graphics" data-start="0" data-duration="5.00" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 10"></div>
+      <div id="scene2" class="clip scene-host" data-composition-id="scene2" data-composition-src="compositions/scene2.html" data-track-kind="graphics" data-start="5.00" data-duration="5.20" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 11"></div>
+      <div id="scene3" class="clip scene-host" data-composition-id="scene3" data-composition-src="compositions/scene3.html" data-track-kind="graphics" data-start="10.20" data-duration="5.70" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 12"></div>
+
+      <div id="overlay" class="clip scene-host" data-composition-id="overlay" data-composition-src="compositions/overlay.html" data-track-kind="graphics" data-start="0" data-duration="15.90" data-track-index="2" data-width="1920" data-height="1080" style="z-index: 40"></div>
+
+      <audio id="bgm-master" class="clip" src="assets/audio/bgm_master.mp3" data-start="0" data-duration="15.90" data-track-index="0"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.set("#root", { opacity: 1 }, 0);
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

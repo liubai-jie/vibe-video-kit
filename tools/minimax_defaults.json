@@ -1,0 +1,8 @@
+{
+  "voice_id": "douyin_clone_v1",
+  "model": "speech-2.8-hd",
+  "emotion": "surprised",
+  "speed": 1.22,
+  "pitch": -1,
+  "vol": 1.5
+}

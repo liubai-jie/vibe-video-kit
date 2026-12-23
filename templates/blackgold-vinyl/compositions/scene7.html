@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s7-deck {
+      position: relative;
+      width: 1580px;
+      height: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .s7-frame {
+      position: absolute;
+      border-radius: 28px;
+      border: 1.5px solid rgba(212, 163, 89, 0.28);
+      pointer-events: none;
+    }
+    .s7-f1 {
+      inset: 0;
+      background: linear-gradient(155deg, rgba(28, 20, 11, 0.64) 0%, rgba(8, 6, 4, 0.90) 100%);
+      border-color: rgba(212, 163, 89, 0.42);
+    }
+    .s7-f2 { inset: 26px; border-color: rgba(212, 163, 89, 0.19); }
+    .s7-kicker {
+      position: relative;
+      z-index: 4;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      color: #c99b56;
+      margin-bottom: 26px;
+    }
+    .s7-l1 {
+      position: relative;
+      z-index: 4;
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      color: #dfd4be;
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+    .s7-l2 {
+      position: relative;
+      z-index: 4;
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: 76px;
+      font-weight: 700;
+      color: #f5a623;
+      text-shadow: 0 0 42px rgba(245, 166, 35, 0.50);
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+    .s7-ask-box {
+      position: relative;
+      z-index: 4;
+      margin-top: 56px;
+      padding: 24px 56px;
+      border-radius: 16px;
+      background: rgba(14, 10, 6, 0.92);
+      border: 2px solid #f5a623;
+      text-align: center;
+      opacity: 0;
+    }
+    .s7-ask-q { font-family: var(--font-serif); font-size: 42px; font-weight: 700; color: #f5eedc; }
+    .s7-ask-sub { margin-top: 10px; font-family: var(--font-mono); font-size: 16px; color: #c99b56; letter-spacing: 0.14em; }
+    .s7-refs {
+      position: absolute;
+      bottom: 42px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: rgba(201, 155, 86, 0.58);
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene7" data-width="1920" data-height="1080">
+    <div id="s7-deck" class="s7-deck">
+      <div class="s7-frame s7-f1"></div>
+      <div class="s7-frame s7-f2"></div>
+
+      <div class="s7-kicker">06 · 首尾回环 · FINAL TAKEAWAY</div>
+      <div id="s7-l1" class="s7-l1">物理时钟从不偏心，它给每个人都只有 365 天</div>
+      <div id="s7-l2" class="s7-l2">但「回忆的密度」，决定了你活了多久</div>
+
+      <div id="s7-ask-box" class="s7-ask-box">
+        <div class="s7-ask-q">你上一次觉得「时间很慢」，是在几岁？</div>
+        <div class="s7-ask-sub">DROP YOUR AGE IN THE COMMENTS // 评论区留下你的数字</div>
+      </div>
+
+      <div class="s7-refs">
+        REFERENCES // Weber (1834) · Fechner (1860) · Paul Janet (1877) · David Eagleman (2008, Oddball Effect)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-deck", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#s7-deck", { rotationX: -5, rotationZ: 1.2, scale: 0.96 }, { rotationX: 1.5, rotationZ: 0, scale: 1.0, duration: 8.5, ease: "sine.out" }, 0);
+
+    // 局部 t=0.1s、t=2.12s (全局 49.01s chime 音效!)、t=4.25s 依次定格
+    tl.fromTo("#s7-l1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s7-l2", { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.52, ease: "back.out(1.5)" }, 2.10);
+    tl.fromTo("#s7-ask-box", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 4.25);
+
+    window.__timelines["scene7"] = tl;
+  </script>
+</template>
